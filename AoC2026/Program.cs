@@ -1,5 +1,4 @@
-﻿global using Xunit;
-using AoC2026;
+﻿using AoC2026;
 using System.Diagnostics;
 
 Console.WriteLine("AoC 2026");

@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="AoC2026/AoC2026.csproj" />
+  <Project Path="AoC2026_Test/AoC2026_Test.csproj" Id="166607a2-6d09-482e-9162-ffe2556a3fdb" />
 </Solution>
