@@ -15,8 +15,9 @@ public static class Day03
     public static void Day03_Main()
     {
         var input = Day03_ReadInput();
-        Console.WriteLine($"Day03 Part1: {Day03_Part1(input)}");
-        Console.WriteLine($"Day03 Part2: {Day03_Part2(input)}");
+        var result = Day03_Part12(input);
+        Console.WriteLine($"Day03 Part1: {result.Item1}");
+        Console.WriteLine($"Day03 Part2: {result.Item2}");
     }
 
     public static Day03_Input Day03_ReadInput(string rawinput = "")
@@ -48,64 +49,42 @@ public static class Day03
         return result;
     }
 
-
-    public static int Day03_Part1(Day03_Input input)
+    public static (int, int) Day03_Part12(Day03_Input input)
     {
-        var sumOfSquares = 0;
-        for (int i = 0; i < input.Count - 1; i++)
-        { 
-            for (int j = i + 1; j < input.Count; j++)
-            {
-                //Assume that the two points are opposite corners of a square
-                var (x1, y1) = input.ElementAt(i);
-                var (x2, y2) = input.ElementAt(j);
-                if (x1 == x2 || y1 == y2)
-                {
-                    continue;
-                }
-                if (x1 - x2 == y1 - y2)
-                {
-                    var s = Math.Abs(x1 - x2);
-                    var x = Math.Min(x1, x2);
-                    var y = Math.Min(y1, y2);
-
-                    if (input.Contains((x, y)) && input.Contains((x + s, y)) && input.Contains((x, y + s)) && input.Contains((x + s, y + s)))
-                    {
-                        sumOfSquares += 1;
-                    }
-                }
-            }
-        }
-        return sumOfSquares;
-    }
-    public static int Day03_Part2(Day03_Input input)
-    {
-        var sumOfSquares = 0;
-        for (int i = 0; i < input.Count - 1; i++)
+        var sumOfSquares1 = 0;
+        var sumOfSquares2 = 0;
+        using var firstEnum = input.GetEnumerator();
+        while (firstEnum.MoveNext())
         {
-            for (int j = i + 1; j < input.Count; j++)
+            var secondEnum = firstEnum;
+            while (secondEnum.MoveNext())
             {
                 //Assume that the two points are one of the side of a square, but check direction to avoid double counting
-                var (x1, y1) = input.ElementAt(i);
-                var (x2, y2) = input.ElementAt(j);
+                var (x1, y1) = firstEnum.Current;
+                var (x2, y2) = secondEnum.Current;
 
 
                 var sx = x2 - x1;
                 var sy = y2 - y1;
-                if (sx < 0 && sy < 0) continue; //check direction, only keep one quadrant
+                
+               // if (sx < 0 || sy < 0) continue; //check direction, only keep one quadrant 
+               //this is not enough check, keep the divide by two
 
 
                 // by definition this exists: input.Contains((x1, y1)) && input.Contains((x1+sx=y2, y1+sy=y2))
-                if (input.Contains((x1-sy, y1+sx)) && input.Contains((x1 - sy + sx, y1 + sx + sy)))
+                if (input.Contains((x1 - sy, y1 + sx)) && input.Contains((x1 - sy + sx, y1 + sx + sy)))
                 {
-                    sumOfSquares += 1;
+                    sumOfSquares2 += 1;
+                    if (x1 == x2 || y1 == y2)
+                    {
+                        sumOfSquares1 += 1;
+                    }
                 }
-
             }
         }
-        return sumOfSquares/2; //I need to check why it counts twice
-    }
 
+        return (sumOfSquares1, sumOfSquares2); //I need to check why it counts twice
+    }
 
 }
 
