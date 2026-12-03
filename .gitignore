@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/AoC2026/DayXX
+/AoC2026_Test/DayXX_Test.cs
