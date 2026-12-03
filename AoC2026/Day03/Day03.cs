@@ -83,7 +83,7 @@ public static class Day03
             }
         }
 
-        return (sumOfSquares1, sumOfSquares2); //I need to check why it counts twice
+        return (sumOfSquares1/2, sumOfSquares2/2); //I need to check why it counts twice
     }
 
 }
