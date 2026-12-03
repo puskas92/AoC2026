@@ -67,8 +67,7 @@ public static class Day03
                 var sx = x2 - x1;
                 var sy = y2 - y1;
                 
-               // if (sx < 0 || sy < 0) continue; //check direction, only keep one quadrant 
-               //this is not enough check, keep the divide by two
+                if (sx < 0 || sy <= 0) continue; //check direction, only keep one quadrant 
 
 
                 // by definition this exists: input.Contains((x1, y1)) && input.Contains((x1+sx=y2, y1+sy=y2))
@@ -83,7 +82,7 @@ public static class Day03
             }
         }
 
-        return (sumOfSquares1/2, sumOfSquares2/2); //I need to check why it counts twice
+        return (sumOfSquares1, sumOfSquares2);
     }
 
 }
