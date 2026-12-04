@@ -1,0 +1,32 @@
+﻿using AoC2026;
+
+namespace AoC2026_Test;
+
+public class Day04_Test
+{
+    [Theory]
+    [InlineData("rgbrgbrgbr\r\n?rv\r\no??v???y\r\n??bg?v??\r\n??b?????\r\n???", 16)]
+    [InlineData("rgbrgbrgbr", 3)]
+    [InlineData("?rv", 2)]
+    [InlineData("o??v???y", 5)]
+    [InlineData("??bg?v??", 4)]
+    [InlineData("??b?????", 1)]
+    [InlineData("???", 1)]
+    public static void Day04Part1Test(string rawinput, int expectedValue)
+    {
+        Assert.Equal(expectedValue, Day04.Day04_Part1(Day04.Day04_ReadInput(rawinput)));
+    }
+
+    [Theory]
+    [InlineData("rgbrgbrgbr", 3)]
+    [InlineData("?rv", 2)]
+    [InlineData("o??v???y", 5)]
+    [InlineData("??bg?v??", 4)]
+    [InlineData("??b?????", 1)]
+    [InlineData("rro??\r\n?g\r\n?g???\r\n??r?????\r\n??g?\r\n??\r\nyy?v?o\r\n???v\r\nb?g??\r\n?y??v?or\r\n????r?o\r\n??\r\n?????\r\n?r??v?r", 16)]
+    public static void Day04Part2Test(string rawinput, int expectedValue)
+    {
+        Assert.Equal(expectedValue, Day04.Day04_Part2(Day04.Day04_ReadInput(rawinput)));
+    }
+}
+
